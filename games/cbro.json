@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "cbro",
+  "name": "CBRO",
+  "place_id": 301549746,
+  "universe_id": 115797356,
+  "maintainers": [
+    {
+      "name": "Tyler",
+      "github": "qrhrqiohj"
+    }
+  ],
+  "repo": "FleaNafo/Cb-Ro.json",
+  "files": {
+    "originals": "CBRO.json"
+  }
+}

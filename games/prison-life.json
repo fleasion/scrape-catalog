@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "prison-life",
+  "name": "Prison Life",
+  "place_id": 155615604,
+  "universe_id": 73885730,
+  "maintainers": [
+    {
+      "name": "Sky",
+      "github": "CfwSky"
+    }
+  ],
+  "repo": "CfwSky/PrisonLife-Floppr",
+  "files": {
+    "originals": "ORIGINAL.json",
+    "replacements": "REPLACEMENT.json"
+  }
+}

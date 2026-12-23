@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "sniper-duels",
+  "name": "Sniper Duels",
+  "place_id": 109397169461300,
+  "universe_id": 7264587281,
+  "maintainers": [
+    {
+      "name": "7lin",
+      "github": "7-linn"
+    }
+  ],
+  "repo": "7-linn/scrapes",
+  "files": {
+    "originals": "sniperduels.json"
+  }
+}

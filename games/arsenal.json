@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "arsenal",
+  "name": "Arsenal",
+  "place_id": 286090429,
+  "universe_id": 111958650,
+  "maintainers": [
+    {
+      "name": "Sky",
+      "github": "CfwSky"
+    }
+  ],
+  "repo": "CfwSky/ARSENAL-FLOPPR",
+  "files": {
+    "originals": "ORIGINAL.json",
+    "replacements": "REPLACEMENT.json"
+  }
+}

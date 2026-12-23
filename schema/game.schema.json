@@ -1,0 +1,159 @@
+{
+  "$defs": {
+    "CommitSha": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "GitHubLogin": {
+      "pattern": "^[A-Za-z0-9-]{1,39}$",
+      "type": "string"
+    },
+    "GitHubRepo": {
+      "pattern": "^[A-Za-z0-9-]{1,39}/[\\w.-]{1,100}$",
+      "type": "string"
+    },
+    "JsonPath": {
+      "pattern": "^[^/].*\\.json$",
+      "type": "string"
+    },
+    "Maintainer": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Text"
+        },
+        "github": {
+          "$ref": "#/$defs/GitHubLogin"
+        }
+      },
+      "required": [
+        "name",
+        "github"
+      ],
+      "title": "Maintainer",
+      "type": "object"
+    },
+    "ScrapeFiles": {
+      "additionalProperties": false,
+      "properties": {
+        "originals": {
+          "$ref": "#/$defs/JsonPath"
+        },
+        "replacements": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JsonPath"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "originals"
+      ],
+      "title": "ScrapeFiles",
+      "type": "object"
+    },
+    "Slug": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "Text": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One reviewed file in ``games/``.",
+  "properties": {
+    "$schema": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "$Schema"
+    },
+    "id": {
+      "$ref": "#/$defs/Slug"
+    },
+    "name": {
+      "$ref": "#/$defs/Text"
+    },
+    "place_id": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Place Id"
+    },
+    "universe_id": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Universe Id"
+    },
+    "maintainers": {
+      "items": {
+        "$ref": "#/$defs/Maintainer"
+      },
+      "minItems": 1,
+      "title": "Maintainers",
+      "type": "array"
+    },
+    "repo": {
+      "$ref": "#/$defs/GitHubRepo"
+    },
+    "files": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScrapeFiles"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "pin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CommitSha"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "place_id",
+    "universe_id",
+    "maintainers",
+    "repo"
+  ],
+  "title": "Game",
+  "type": "object"
+}

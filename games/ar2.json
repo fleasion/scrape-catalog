@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "ar2",
+  "name": "AR2",
+  "place_id": 863266079,
+  "universe_id": 358276974,
+  "maintainers": [
+    {
+      "name": "tinyperruzo",
+      "github": "standingmcdonalds"
+    }
+  ],
+  "repo": "standingmcdonalds/ar2fleasion",
+  "files": {
+    "originals": "ar2 new.json"
+  }
+}

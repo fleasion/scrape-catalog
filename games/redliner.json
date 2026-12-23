@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "redliner",
+  "name": "Redliner",
+  "place_id": 94987506187454,
+  "universe_id": 7265339759,
+  "maintainers": [
+    {
+      "name": "lia",
+      "github": "pipluplia"
+    }
+  ],
+  "repo": "pipluplia/Fleasion-PreJSONs",
+  "files": {
+    "originals": "Redliner.json"
+  }
+}
