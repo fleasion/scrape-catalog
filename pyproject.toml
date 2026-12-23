@@ -1,0 +1,67 @@
+[build-system]
+requires = ['uv_build>=0.13.8,<0.14.0']
+build-backend = 'uv_build'
+
+[project]
+name = 'scrape-catalog'
+version = '0.1.0'
+description = 'Catalogue of the prescraped games shown in Fleasion'
+readme = 'README.md'
+requires-python = '>=3.15'
+dependencies = [
+    "cyclopts>=5.9.0",
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+scrape-catalog = 'scrape_catalog.__main__:main'
+
+[tool.pyright]
+typeCheckingMode = 'strict'
+pythonVersion = '3.15'
+include = ['src', 'tests']
+
+[tool.ruff]
+line-length = 100
+target-version = 'py315'
+
+[tool.ruff.lint]
+preview = true
+select = ['ALL']
+ignore = [
+    # Handled by Ruff format
+    'line-too-long',
+    'missing-trailing-comma',
+
+    # Documentation
+    'D',
+    'DOC',
+    'missing-copyright-notice',
+
+    # Same choices as Fleasion
+    'magic-value-comparison',
+    'raise-exception-with-message',
+    'raise-within-try',
+    'logging-f-string',
+]
+
+[tool.ruff.lint.per-file-ignores]
+'tests/*' = ['assert', 'implicit-namespace-package']
+
+[tool.ruff.format]
+quote-style = 'single'
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = true
+combine-as-imports = true
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = 'single'

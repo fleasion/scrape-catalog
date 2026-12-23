@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "da-hood",
+  "name": "Da Hood",
+  "place_id": 2788229376,
+  "universe_id": 1008451066,
+  "maintainers": [
+    {
+      "name": ".o0x",
+      "github": "gastrophobic"
+    }
+  ],
+  "repo": "gastrophobic/Fleasion_Contributes",
+  "files": {
+    "originals": "dahood.json"
+  }
+}

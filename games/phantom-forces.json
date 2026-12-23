@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "phantom-forces",
+  "name": "Phantom Forces",
+  "place_id": 292439477,
+  "universe_id": 113491250,
+  "maintainers": [
+    {
+      "name": "súki",
+      "github": "creamnio"
+    }
+  ],
+  "repo": "creamnio/Fleasion-Phantom-Forces",
+  "files": {
+    "originals": "PhantomForces.json",
+    "replacements": "Replacements.json"
+  }
+}

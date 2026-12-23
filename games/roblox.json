@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "roblox",
+  "name": "Roblox",
+  "place_id": null,
+  "universe_id": null,
+  "maintainers": [
+    {
+      "name": "Tyler",
+      "github": "qrhrqiohj"
+    }
+  ],
+  "repo": "qrhrqiohj/PFTEST",
+  "files": {
+    "originals": "Roblox.json",
+    "replacements": "Replacements.json"
+  }
+}

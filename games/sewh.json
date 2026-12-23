@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "sewh",
+  "name": "SEWH",
+  "place_id": 16991287194,
+  "universe_id": 5829613337,
+  "maintainers": [
+    {
+      "name": "Sky",
+      "github": "CfwSky"
+    }
+  ],
+  "repo": "CfwSky/SEWH-Floppr",
+  "files": {
+    "originals": "ORIGINAL.json",
+    "replacements": "REPLACEMENT.json"
+  }
+}

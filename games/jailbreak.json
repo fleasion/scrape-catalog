@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "jailbreak",
+  "name": "Jailbreak",
+  "place_id": 606849621,
+  "universe_id": 245662005,
+  "maintainers": [
+    {
+      "name": "Sky",
+      "github": "CfwSky"
+    }
+  ],
+  "repo": "CfwSky/Jailbreak-Floppr",
+  "files": {
+    "originals": "ORIGINAL.json",
+    "replacements": "REPLACEMENT.json"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "operation-one",
+  "name": "Operation One",
+  "place_id": 72920620366355,
+  "universe_id": 8307114974,
+  "maintainers": [
+    {
+      "name": "lia",
+      "github": "pipluplia"
+    }
+  ],
+  "repo": "pipluplia/Fleasion-PreJSONs",
+  "files": {
+    "originals": "OperationOne.json"
+  }
+}

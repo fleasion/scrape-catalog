@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "town",
+  "name": "Town",
+  "place_id": 4991214437,
+  "universe_id": 1718755273,
+  "maintainers": [
+    {
+      "name": "Altruissms",
+      "github": "fentanylgaming7-ctrl"
+    }
+  ],
+  "repo": "fentanylgaming7-ctrl/fleasion-town",
+  "files": {
+    "originals": "town-originals.json",
+    "replacements": "town-replacements.json"
+  }
+}

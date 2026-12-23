@@ -1,0 +1,74 @@
+name: Publish
+
+# Rebuilds catalog.json and puts it in a new release when something changed.
+# A game that fails its checks keeps its last good version, and the run turns red.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Get the current catalogue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Only a repository without releases may skip this. Any failure must stop the run,
+          # or games that fail their checks would lose their last good version
+          releases=$(gh release list --exclude-drafts --limit 1 --json tagName --jq length)
+          [ "$releases" = 0 ] && exit 0
+          gh release download --pattern catalog.json --dir dist
+          cp dist/catalog.json "$RUNNER_TEMP/previous.json"
+
+      - name: Build the catalogue
+        id: build
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run --locked --no-dev scrape-catalog publish --output dist/catalog.json
+
+      - name: Release it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous="$RUNNER_TEMP/previous.json"
+          [ -f dist/catalog.json ] || exit 0
+          cmp -s dist/catalog.json "$previous" && exit 0
+
+          [ -f "$previous" ] || echo '{"games": []}' > "$previous"
+          notes=$(jq -rn --slurpfile old "$previous" --slurpfile new dist/catalog.json '
+            $old[0].games as $old | $new[0].games as $new
+            | ($new - $old | map("- Updated " + .name)),
+              ($old | map(select(.id | IN($new[].id) | not) | "- Removed " + .name))
+            | .[]')
+
+          gh release create "catalog-$(date -u +%Y%m%d-%H%M%S)" dist/catalog.json \
+            --latest --target "$GITHUB_SHA" --title "Catalogue $(date -u +'%Y-%m-%d %H:%M')" \
+            --notes "$notes"
+
+      - name: Report failed games
+        if: steps.build.outcome == 'failure'
+        run: |
+          echo '::error::Some games failed their checks. See the "Build the catalogue" step.'
+          exit 1

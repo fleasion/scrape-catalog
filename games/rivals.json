@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "rivals",
+  "name": "Rivals",
+  "place_id": 17625359962,
+  "universe_id": 6035872082,
+  "maintainers": [
+    {
+      "name": "7lin",
+      "github": "7-linn"
+    }
+  ],
+  "repo": "7-linn/scrapes",
+  "files": {
+    "originals": "Rivals.json"
+  }
+}
