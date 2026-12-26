@@ -31,7 +31,7 @@ def load_game(path: Path) -> Game:
 
 
 def load_games(directory: Path) -> list[Game]:
-    """Load every game, sorted by name."""
+    """Load every game, sorted by name, with scrapes that aren't tied to one game first."""
     games = [load_game(path) for path in sorted(directory.glob('*.json'))]
     if not games:
         msg = f'{directory}: no game files found'
@@ -40,7 +40,7 @@ def load_games(directory: Path) -> list[Game]:
     _reject_duplicates('name', (game.name.casefold() for game in games))
     _reject_duplicates('place_id', (game.place_id for game in games if game.place_id is not None))
 
-    return sorted(games, key=lambda game: game.name.casefold())
+    return sorted(games, key=lambda game: (game.place_id is not None, game.name.casefold()))
 
 
 def _reject_duplicates(field: str, values: Iterable[str | int]) -> None:

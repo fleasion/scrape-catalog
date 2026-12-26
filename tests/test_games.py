@@ -51,6 +51,14 @@ def test_invalid_games_fail(tmp_path: Path, changes: dict[str, object]) -> None:
         load_games(tmp_path)
 
 
+def test_scrapes_without_a_game_come_first(tmp_path: Path) -> None:
+    write(tmp_path, 'arsenal.json')
+    write(tmp_path, 'town.json', id='town', name='Town', place_id=3)
+    write(tmp_path, 'roblox.json', id='roblox', name='Roblox', place_id=None, universe_id=None)
+
+    assert [game.name for game in load_games(tmp_path)] == ['Roblox', 'Arsenal', 'Town']
+
+
 @pytest.mark.parametrize('changes', [{'place_id': 3}, {'name': 'Other'}])
 def test_duplicates_fail(tmp_path: Path, changes: dict[str, object]) -> None:
     write(tmp_path, 'arsenal.json')
